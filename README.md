@@ -10,9 +10,9 @@
 
 # 🧠 shoemoney-skills
 
-**The keeper vault.** Twenty-two skills for Claude Code and compatible agents, including LFSM — Learn From ShoeMoney.
+**The keeper vault.** Twenty-three skills for Claude Code and compatible agents, including LFSM — Learn From ShoeMoney.
 
-[![skills](https://img.shields.io/badge/skills-22-blueviolet?style=for-the-badge&logo=anthropic)](#-the-skills)
+[![skills](https://img.shields.io/badge/skills-23-blueviolet?style=for-the-badge&logo=anthropic)](#-the-skills)
 [![status](https://img.shields.io/badge/status-production--used-success?style=for-the-badge)](#-the-skills)
 [![python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-prerequisites)
 [![node](https://img.shields.io/badge/node-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](#-prerequisites)
@@ -53,7 +53,7 @@ Install just LFSM after checking for an existing customized installation: `bash 
 - [🎯 The skills](#-the-skills)
   - 🔁 Session: [refresh-resume](#-refresh-resume) · [pickup](#-pickup) · [get-skillz](#-get-skillz) · [scopecreep](#-scopecreep) · [autoresearch](#-autoresearch)
   - ✍️ Publishing: [ghostwriter](#️-ghostwriter) · [build-ebook-kdp](#-build-ebook-kdp) · [kdp-book-launch](#-kdp-book-launch) · [kdp-print-cover-rejections](#-kdp-print-cover-rejections) · [md-to-pdf-render](#-md-to-pdf-render) · [going-public-audit](#-going-public-audit) · [publish-skills-repo](#-publish-skills-repo)
-  - 🎮 Games & front-end: [tripple-a-gamedev](#-tripple-a-gamedev) · [picaso](#-picaso) · [design-jury-loop](#️-design-jury-loop)
+  - 🎮 Games & front-end: [walkthrough](walkthrough/) · [tripple-a-gamedev](#-tripple-a-gamedev) · [picaso](#-picaso) · [design-jury-loop](#️-design-jury-loop)
   - 🧑‍🔧 Personas: [maria](#-maria) · [taytay](#-taytay) · [im5](#-im5)
   - 🧠 Judgement: [matrix-council](#️-matrix-council) · [walk-the-funnel](#-walk-the-funnel)
 
@@ -76,7 +76,7 @@ Install just LFSM after checking for an existing customized installation: `bash 
 
 A **Claude Code skill** is a folder with a `SKILL.md` in it. Claude reads the frontmatter to decide *when* to use it, then follows the body as a playbook. Add scripts, and the skill can shell out to real tools instead of guessing.
 
-This repo is the curated cut: **twenty-two reusable skills**, not a dump of everything ever written. Each one lives in its own folder and can be installed on its own.
+This repo is the curated cut: **twenty-three reusable skills**, not a dump of everything ever written. Each one lives in its own folder and can be installed on its own.
 
 | 🔥 Why these skills | |
 |---|---|
@@ -107,6 +107,7 @@ flowchart TD
     W --> MDP[md-to-pdf-render]
     W --> GPA[going-public-audit]
     W --> PSR[publish-skills-repo]
+    G --> TOUR[walkthrough]
     G --> AAA[tripple-a-gamedev]
     G --> PIC[picaso]
     G --> DJ[design-jury-loop]
@@ -137,6 +138,7 @@ flowchart TD
 | ✍️ [`md-to-pdf-render`](#-md-to-pdf-render) | Markdown or HTML → print-quality paginated PDF on macOS | "render this to PDF" | ❌ | ❌ |
 | ✍️ [`going-public-audit`](#-going-public-audit) | Sweep a repo for secrets, LAN paths, and your own name before flipping it public | `/going-public-audit` | ❌ | ❌ |
 | ✍️ [`publish-skills-repo`](#-publish-skills-repo) | Curate skills out of a private library into a public repo without leaking, breaking, or misdescribing them | "add skill X to the repo" | ❌ | ❌ |
+| 🎬 [`walkthrough`](walkthrough/) | Turn real product captures into a narrated HD video and SRT | `/walkthrough Product Name` | No for local use | No |
 | 🎮 [`tripple-a-gamedev`](#-tripple-a-gamedev) | Consumer-persona reviewer *sees* your game, Sonnet fixes, Opus gates, repeat | `/tripple-a-gamedev 5` | ✅ OpenRouter | ✅ N cycles |
 | 🎮 [`picaso`](#-picaso) | Maximalist Vue / Three.js / WebGPU interaction designer persona | `$picaso` / "Picaso" | ❌ | ❌ |
 | 🎮 [`design-jury-loop`](#️-design-jury-loop) | 5 frontier models critique a live UI, dedupe, implement, ship, repeat | `/design-jury-loop 3` | ✅ OpenRouter | ✅ N rounds |
@@ -180,6 +182,8 @@ mindmap
       publish-skills-repo
         provenance · rename · scrub · dangling check
     🎮 Games & UI
+      walkthrough
+        captures · narration · rendering · QC
       tripple-a-gamedev
         9 scripts · ledger · probes
       picaso
@@ -331,6 +335,11 @@ publish-skills-repo/                 "the skill this vault was built with"
 <summary><b>🎮 Games & front-end</b></summary>
 
 ```
+walkthrough/                         narrated product video from real captures
+├── SKILL.md + README.md             instructions and offline example
+├── assets/ + references/            brand template, capture brief and file formats
+└── scripts/                         chapters, voice, presenter, splash, music, composition and QC
+
 tripple-a-gamedev/                   "would a shopper believe a AAA studio made this?"
 ├── preflight (once):  kill orphan Godot · warm .godot/ import cache · baseline suite green · load .aaa/ledger.json · list rescue/* branches
 ├── per cycle
@@ -494,6 +503,7 @@ Start a new Claude Code session and type `/` — the skill names should autocomp
 
 | Requirement | Needed by | Notes |
 |---|---|---|
+| **FFmpeg, Python, Pillow and NumPy** | `walkthrough` | [Local narration and recording options](walkthrough/README.md#requirements) |
 | **Claude Code** with the `Workflow` and `Agent` tools | all | The loops fan out subagents; `ghostwriter` and `tripple-a-gamedev` dispatch a `Workflow` script. |
 | **Python 3.11+** | `tripple-a-gamedev`, `design-jury-loop`, `matrix-council` | Stdlib only, except `Pillow` for screenshot verification in `tripple-a-gamedev`. |
 | **Node 20+** | `tripple-a-gamedev` | `wf_aaa.js` is the Workflow script; `render_prompts.js` builds reviewer prompts. |
@@ -1102,6 +1112,12 @@ Needs `git`, `grep`, `readlink`, `stat`. The `stat -f` and `sed -i ''` forms are
 *Loops with an outside judge.*
 
 </div>
+
+### 🎬 walkthrough
+
+Run `/walkthrough Product Name` to capture a real workflow and produce a narrated MP4 with timed subtitles. Use your own recordings or local speech synthesis. Add a presenter, studio opening and music if the project calls for them.
+
+[Install and try a scene](walkthrough/) · [Watch the Apex Drift example](https://youtu.be/hZ2DXzGf-48)
 
 ### 🎮 tripple-a-gamedev
 

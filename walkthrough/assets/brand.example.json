@@ -1,0 +1,38 @@
+{
+  "name": "Trail Notes",
+  "slug": "trail-notes",
+  "wordmark": [
+    "Trail",
+    "Notes"
+  ],
+  "url": "example.com",
+  "tagline": "Remember each climb",
+  "video_title": "Record a trail",
+  "presented_by": "Summit Works",
+  "logo": "logo.png",
+  "colors": {
+    "background": "#080907",
+    "accent": "#dfbd62",
+    "text": "#f7f1df",
+    "muted": "#a99a72",
+    "rule": "#3b321c",
+    "accent_dim": "#473a1e",
+    "frame_outline": "#675225",
+    "accent_faint": "#6e592b",
+    "accent_dim2": "#584824",
+    "accent_dim3": "#4b3d20"
+  },
+  "highlight_words": [
+    "Trail Notes",
+    "Save",
+    "trail"
+  ],
+  "app_disclosure": "PRODUCT DEMO",
+  "presenter_disclosure": "PRESENTER",
+  "callout_kicker": "TUTORIAL FOCUS",
+  "pronunciation": {
+    "GPS": "G P S"
+  },
+  "presenter_prompt": null,
+  "music_prompt": null
+}

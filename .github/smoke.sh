@@ -139,4 +139,10 @@ else
     fail "(g) LFSM update checks, preserved snapshots, and bounded retrieval"
 fi
 
+if python3 walkthrough/scripts/test_merge.py; then
+    pass "(h) walkthrough chapter merge and revision checks"
+else
+    fail "(h) walkthrough chapter merge and revision checks"
+fi
+
 exit "$OVERALL"
