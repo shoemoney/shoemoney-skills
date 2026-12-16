@@ -5,11 +5,11 @@ RAW = {p["i"]: p for p in json.load(open("build/paras.json"))}
 ORDER = sorted(RAW)
 
 META = dict(
-    title="THE ONE CALL SALESPERSON",
-    title_line1="THE ONE CALL",
-    title_line2="SALESPERSON",
-    subtitle="Stop Selling. Start Listening.",
-    author="Julie Neill",
+    title="YOUR BOOK TITLE",
+    title_line1="YOUR BOOK",
+    title_line2="TITLE",
+    subtitle="Your Subtitle Here",
+    author="Author Name",
     year="2026",
 )
 

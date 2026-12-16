@@ -1,6 +1,6 @@
 ---
 name: md-to-pdf-render
-description: Turn Markdown or HTML into a print-quality paginated PDF on macOS using pandoc plus headless Chrome, then verify the result by page count and by actually looking at it. Use whenever a document must land as a PDF with a specific page budget — resumes, CVs, cover letters, one-pagers, invoices, reports, leave-behinds — or when the user hands you a PDF to edit and there's no source file. Also use when a PDF needs regenerating repeatedly from a text source that should stay diffable and version-controlled.
+description: "Render Markdown or HTML to paginated PDF with pandoc and headless Chrome. Use for resumes, reports, page budgets, or rebuilding an edited PDF; check text, links, and rasterized pages."
 ---
 
 # Markdown → paginated PDF (macOS)
@@ -18,7 +18,12 @@ Check before choosing:
 ```bash
 for c in pandoc weasyprint wkhtmltopdf; do printf "%-12s " "$c"; command -v $c || echo -; done
 ls -d "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" 2>/dev/null
+command -v google-chrome chromium chromium-browser   # Linux (dev: /usr/bin/google-chrome)
 ```
+
+**Linux / dev:** use `google-chrome` (or `chromium`) in place of the macOS Chrome path in every
+command below; add `--no-sandbox` only if Chrome refuses to start. Headless, so just report the
+PDF's absolute path instead of opening a viewer.
 
 pandoc + headless Chrome is almost always the pair that exists. Chrome's print engine also
 handles `@page`, `page-break-inside`, and modern CSS properly, which the alternatives don't.

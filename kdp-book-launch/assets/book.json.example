@@ -1,0 +1,76 @@
+{
+  "title": "Your Book Title",
+  "title_display": "Your Book Title",
+  "title_lines": [
+    "YOUR BOOK",
+    "TITLE"
+  ],
+  "subtitle": "Your Subtitle Here",
+  "author": "Author Name",
+  "year": "2026",
+  "slug": "YourBook",
+  "manuscript": "YourBook_FINAL_MASTER.docx",
+  "art": {
+    "front": "front cover.png",
+    "back": "back cover.png"
+  },
+  "trim": [
+    6,
+    9
+  ],
+  "paper": "cream",
+  "dpi": 300,
+  "bindings": {
+    "paperback": {},
+    "hardcover": {}
+  },
+  "built": {
+    "interior": "dist/1_PAPERBACK/YourBook_Interior_6x9_100pg.pdf",
+    "paperback_interior": "dist/1_PAPERBACK/YourBook_Interior_6x9_100pg.pdf",
+    "paperback_cover": "dist/1_PAPERBACK/YourBook_CoverWrap_6x9_paperback_100pg.pdf",
+    "hardcover_interior": "dist/1b_HARDCOVER/YourBook_Interior_6x9_100pg.pdf",
+    "hardcover_cover": "dist/1b_HARDCOVER/YourBook_CoverWrap_6x9_hardcover_100pg.pdf",
+    "epub": "dist/2_KINDLE/YourBook_Kindle.epub",
+    "azw3": "dist/2_KINDLE/YourBook_Kindle.azw3",
+    "mobi": "dist/2_KINDLE/YourBook_Kindle.mobi",
+    "ebook_cover": "dist/2_KINDLE/YourBook_EbookCover_1600x2560.jpg",
+    "proofs": {
+      "dist/4_COVER_PARTS/_PROOF_paperback_100pg.png": "PROOF_paperback_cover_with_guides.png",
+      "dist/4_COVER_PARTS/_PROOF_hardcover_100pg.png": "PROOF_hardcover_cover_with_guides.png",
+      "dist/4_COVER_PARTS/front_paperback_100pg.png": "front-cover_paperback.png",
+      "dist/4_COVER_PARTS/front_hardcover_100pg.png": "front-cover_hardcover.png",
+      "dist/4_COVER_PARTS/back_6x9_trim.png": "back-cover.png",
+      "dist/4_COVER_PARTS/spine_paperback_100pg_0.25in.png": "spine_paperback_0.250in.png",
+      "dist/4_COVER_PARTS/spine_hardcover_100pg_0.439in.png": "spine_hardcover_0.439in.png"
+    },
+    "editable": {
+      "dist/3_EDITABLE/YourBook_Interior_6x9.docx": "YourBook_Interior_6x9.docx",
+      "dist/3_EDITABLE/YourBook_Interior_6x9.odt": "YourBook_Interior_6x9.odt"
+    }
+  },
+  "listing": {
+    "description_html": "<h4>A one-sentence hook that poses the reader's central question?</h4>\n\n<p>In <i>Your Book Title</i>, <Author Name> shares <what the book delivers>.</p>\n\n<p><b>In this book, you'll learn how to:</b></p>\n<ul><li>Benefit one</li><li>Benefit two</li><li>Benefit three</li></ul>",
+    "author_bio": "A short third-person bio for the author box. Only claims you can stand behind.",
+    "keywords": [
+      "keyword phrase one",
+      "keyword phrase two",
+      "keyword phrase three",
+      "keyword phrase four",
+      "keyword phrase five",
+      "keyword phrase six",
+      "keyword phrase seven"
+    ],
+    "categories": [
+      "CATEGORY / Subcategory / General",
+      "CATEGORY / Another Subcategory / General"
+    ],
+    "pricing": {
+      "rights": "I own the copyright and hold necessary publishing rights",
+      "territories": "All territories (worldwide rights)",
+      "marketplace": "Amazon.com",
+      "ebook": "$6.99  (keeps you in the 70% royalty band: $2.99-$9.99)",
+      "paperback": "$14.99  (KDP will show the printing cost; it must clear that)",
+      "hardcover": "$24.99  (hardcover printing costs are notably higher)"
+    }
+  }
+}

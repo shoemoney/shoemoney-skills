@@ -102,8 +102,8 @@ Goal: shippable EPUB, paperback PDF, and hardcover PDF.
 
 - [ ] Build the markdown for COLOR (EPUB) output:
       `python3 build_book_md.py`
-- [ ] Run kdp-book-generator (local checkout at `~/Projects/kdp-book-generator`) to produce EPUB:
-      `node ~/Projects/kdp-book-generator/dist/cli/index.js generate _build_book.md --format kindle --output dist/book.epub`
+- [ ] Run kdp-book-generator (local checkout at `$HOME/Projects/kdp-book-generator`) to produce EPUB:
+      `node <KDP_BOOK_GENERATOR_REPO>/dist/cli/index.js generate _build_book.md --format kindle --output dist/book.epub`
 - [ ] Embed chapter images into EPUB:
       `python3 epub_embed_images.py dist/book.epub`
 - [ ] Validate EPUB:

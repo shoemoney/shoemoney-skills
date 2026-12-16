@@ -6,11 +6,11 @@ below. This doc indexes the recoveries we used in production.
 
 ---
 
-## Symptom: model added hair to a bald subject
+## Symptom: model dropped a signature feature
 
 **Cause:** single reference image not enough to anchor identity. The
-SUBJECT block's "completely bald" instruction is being overridden by
-the model's stock priors about thriller protagonists having hair.
+SUBJECT block's "round glasses" instruction is being overridden by
+the model's stock priors about what protagonists look like.
 
 **Fix:** use the `use_strong_refs` flag in `_launch_config.json`:
 
@@ -22,15 +22,15 @@ the model's stock priors about thriller protagonists having hair.
 ```
 
 And populate `protagonist.strong_refs` with 3-5 reference images
-showing the bald head from different angles:
+showing the face from different angles:
 
 ```json
 "protagonist": {
-  "canonical_ref": "ref_images/jeremy1.png",
+  "canonical_ref": "ref_images/author1.png",
   "strong_refs": [
-    "ref_images/jeremy1.png",
-    "ref_images/jeremy4.png",
-    "ref_images/jeremy5.png"
+    "ref_images/author1.png",
+    "ref_images/author4.png",
+    "ref_images/author5.png"
   ]
 }
 ```

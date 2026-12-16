@@ -7,11 +7,11 @@ SUBJECT — IDENTITY IS CRITICAL: The {DESCRIPTOR} in this photograph
 MUST be the exact same person shown in ALL the attached reference
 images. This is the book's {ROLE_NAME, e.g., author and protagonist},
 {PROTAGONIST_NAME}. Preserve {PRONOUN_POSSESSIVE} identity precisely:
-{DISTINGUISHING_FEATURES — list 4-6 specific traits, e.g., completely
-bald head, fair skin, blue eyes, the same facial structure visible
+{DISTINGUISHING_FEATURES — list 4-6 specific traits, e.g., short gray
+beard, round glasses, fair skin, blue eyes, the same facial structure visible
 across every reference photo. Broad-shouldered, solid build, mid-40s
 but looks younger.} Do not generate a generic {GENERIC_DESCRIPTOR}.
-Do not slim {PRONOUN_OBJECT} down, do not add hair (if bald), do not
+Do not slim {PRONOUN_OBJECT} down, do not drop signature features, do not
 change {PRONOUN_POSSESSIVE} features. The goal is recognizable likeness
 — the buyer should look at this cover and see a specific real
 {PERSON_TYPE}, not a stock {GENRE_PROTAGONIST_TYPE}.

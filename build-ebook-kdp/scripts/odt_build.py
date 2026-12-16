@@ -6,7 +6,7 @@ from typo import smart, smart_runs
 BOOK = json.load(open("build/book.json"))
 M = BOOK["meta"]
 PROMPTS = json.load(open("build/prompts.json"))
-OUT = "dist/3_EDITABLE/OneCallSalesperson_Interior_6x9.odt"
+OUT = "dist/3_EDITABLE/YourBook_Interior_6x9.odt"
 BODY_FONT, DISP_FONT = "Georgia", "Arial Narrow"
 
 NS = ('xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
@@ -104,33 +104,33 @@ def master(name, layout, *, chapter_head=False, header=True, nxt=None):
 
 STYLES = "".join([
     para_style("Standard", "", font=BODY_FONT, size=11.5, align="justify"),
-    para_style("OCS_20_Body_20_First", "Standard", align="justify", indent=0),
-    para_style("OCS_20_Body", "Standard", align="justify", indent=0.22),
-    para_style("OCS_20_Lead", "Standard", bold=True, indent=0, before=8, after=8),
-    para_style("OCS_20_Subhead", "Standard", font=DISP_FONT, size=11, bold=True, caps=True,
+    para_style("BK_20_Body_20_First", "Standard", align="justify", indent=0),
+    para_style("BK_20_Body", "Standard", align="justify", indent=0.22),
+    para_style("BK_20_Lead", "Standard", bold=True, indent=0, before=8, after=8),
+    para_style("BK_20_Subhead", "Standard", font=DISP_FONT, size=11, bold=True, caps=True,
                track=0.012, align="start", before=16, after=5, keep=True, indent=0),
     para_style("Heading_20_1", "Standard", font=DISP_FONT, size=17, bold=True, caps=True,
                track=0.014, align="center", before=6, after=30, line="125%", keep=True, indent=0),
-    para_style("OCS_20_Chapter_20_Number", "Standard", font=DISP_FONT, size=44, bold=True,
+    para_style("BK_20_Chapter_20_Number", "Standard", font=DISP_FONT, size=44, bold=True,
                align="center", before=54, after=2, line="100%", indent=0, keep=True),
-    para_style("OCS_20_Front_20_Matter_20_Head", "Standard", font=DISP_FONT, size=15,
+    para_style("BK_20_Front_20_Matter_20_Head", "Standard", font=DISP_FONT, size=15,
                bold=True, caps=True, track=0.02, align="center", before=44, after=24,
                keep=True, indent=0),
-    para_style("OCS_20_Centered", "Standard", align="center", after=10, indent=0),
-    para_style("OCS_20_Copyright", "Standard", size=8.5, line="128%", after=7,
+    para_style("BK_20_Centered", "Standard", align="center", after=10, indent=0),
+    para_style("BK_20_Copyright", "Standard", size=8.5, line="128%", after=7,
                align="start", indent=0),
-    para_style("OCS_20_Book_20_Title", "Standard", font=DISP_FONT, size=30, bold=True,
+    para_style("BK_20_Book_20_Title", "Standard", font=DISP_FONT, size=30, bold=True,
                caps=True, align="center", line="105%", after=0, indent=0),
-    para_style("OCS_20_Contents", "Standard", size=10.5, line="128%", after=4,
+    para_style("BK_20_Contents", "Standard", size=10.5, line="128%", after=4,
                align="start", indent=0),
-    para_style("OCS_20_Notes_20_Head", "Standard", font=DISP_FONT, size=14, bold=True,
+    para_style("BK_20_Notes_20_Head", "Standard", font=DISP_FONT, size=14, bold=True,
                caps=True, track=0.02, align="center", before=18, after=6, indent=0),
-    para_style("OCS_20_Notes_20_Label", "Standard", font=DISP_FONT, size=8.5, bold=True,
+    para_style("BK_20_Notes_20_Label", "Standard", font=DISP_FONT, size=8.5, bold=True,
                caps=True, track=0.02, align="center", before=30, after=4, indent=0),
-    para_style("OCS_20_Notes_20_Prompt", "Standard", size=9.5, italic=True,
+    para_style("BK_20_Notes_20_Prompt", "Standard", size=9.5, italic=True,
                align="center", after=16, indent=0),
-    para_style("OCS_20_Rule", "Standard", size=11.5, after=9, border=True, indent=0),
-    para_style("OCS_20_Break", "Standard", brk="page", indent=0),
+    para_style("BK_20_Rule", "Standard", size=11.5, after=9, border=True, indent=0),
+    para_style("BK_20_Break", "Standard", brk="page", indent=0),
     para_style("HeaderP", "Standard", align="center", indent=0, line="100%"),
     para_style("FooterP", "Standard", font=DISP_FONT, size=9, align="center",
                indent=0, line="100%"),
@@ -172,65 +172,65 @@ def P(style, text=None, runs=None, master_break=None):
 body = []
 A = body.append
 
-A(P("OCS_20_Book_20_Title", M["title_line1"] + "\n" + M["title_line2"]))
-A(P("OCS_20_Break"))
-A(P("OCS_20_Book_20_Title", M["title_line1"] + "\n" + M["title_line2"]))
-A(f'<text:p text:style-name="OCS_20_Centered"><text:span text:style-name="T_i">'
+A(P("BK_20_Book_20_Title", M["title_line1"] + "\n" + M["title_line2"]))
+A(P("BK_20_Break"))
+A(P("BK_20_Book_20_Title", M["title_line1"] + "\n" + M["title_line2"]))
+A(f'<text:p text:style-name="BK_20_Centered"><text:span text:style-name="T_i">'
   f'{esc(M["subtitle"])}</text:span></text:p>')
-A(P("OCS_20_Centered", ""))
-A(P("OCS_20_Centered", M["author"]))
-A(P("OCS_20_Break"))
+A(P("BK_20_Centered", ""))
+A(P("BK_20_Centered", M["author"]))
+A(P("BK_20_Break"))
 for line in [l for l in BOOK["copyright"] if l.strip()]:
-    A(P("OCS_20_Copyright", line))
-A(P("OCS_20_Break"))
-A(P("OCS_20_Front_20_Matter_20_Head", "Dedication"))
-A(f'<text:p text:style-name="OCS_20_Centered"><text:span text:style-name="T_i">'
+    A(P("BK_20_Copyright", line))
+A(P("BK_20_Break"))
+A(P("BK_20_Front_20_Matter_20_Head", "Dedication"))
+A(f'<text:p text:style-name="BK_20_Centered"><text:span text:style-name="T_i">'
   f'{esc(BOOK["dedication"])}</text:span></text:p>')
-A(P("OCS_20_Break"))
+A(P("BK_20_Break"))
 
 # live table of contents (LibreOffice refreshes on F9 / Tools > Update > Indexes)
 toc_entries = "".join(
-    f'<text:p text:style-name="OCS_20_Contents">{esc((c["num"] + ". " if c["num"] else "") + c["title"])}</text:p>'
+    f'<text:p text:style-name="BK_20_Contents">{esc((c["num"] + ". " if c["num"] else "") + c["title"])}</text:p>'
     for c in BOOK["chapters"])
 A(f'''<text:table-of-content text:style-name="Standard" text:protected="true" text:name="TOC">
 <text:table-of-content-source text:outline-level="1" text:use-outline-level="true">
-<text:index-title-template text:style-name="OCS_20_Front_20_Matter_20_Head">Contents</text:index-title-template>
-<text:table-of-content-entry-template text:outline-level="1" text:style-name="OCS_20_Contents">
+<text:index-title-template text:style-name="BK_20_Front_20_Matter_20_Head">Contents</text:index-title-template>
+<text:table-of-content-entry-template text:outline-level="1" text:style-name="BK_20_Contents">
 <text:index-entry-text/><text:index-entry-tab-stop style:type="right" style:leader-char="."/>
 <text:index-entry-page-number/></text:table-of-content-entry-template>
 </text:table-of-content-source>
 <text:index-body>
-<text:index-title text:name="TOC_Head"><text:p text:style-name="OCS_20_Front_20_Matter_20_Head">Contents</text:p></text:index-title>
+<text:index-title text:name="TOC_Head"><text:p text:style-name="BK_20_Front_20_Matter_20_Head">Contents</text:p></text:index-title>
 {toc_entries}
 </text:index-body></text:table-of-content>''')
 
-A(P("OCS_20_Break"))
-A(P("OCS_20_Front_20_Matter_20_Head", "A Note of Gratitude"))
+A(P("BK_20_Break"))
+A(P("BK_20_Front_20_Matter_20_Head", "A Note of Gratitude"))
 for i, b in enumerate(BOOK["gratitude"]):
-    A(P("OCS_20_Body_20_First" if i == 0 else "OCS_20_Body", runs=b["runs"]))
+    A(P("BK_20_Body_20_First" if i == 0 else "BK_20_Body", runs=b["runs"]))
 
 def notes_pages(label, prompt):
-    A(P("OCS_20_Break"))
-    A(P("OCS_20_Notes_20_Label", label))
-    A(P("OCS_20_Notes_20_Head", "Your Notes"))
-    A(P("OCS_20_Notes_20_Prompt", prompt))
+    A(P("BK_20_Break"))
+    A(P("BK_20_Notes_20_Label", label))
+    A(P("BK_20_Notes_20_Head", "Your Notes"))
+    A(P("BK_20_Notes_20_Prompt", prompt))
     for _ in range(18):
-        A('<text:p text:style-name="OCS_20_Rule"/>')
+        A('<text:p text:style-name="BK_20_Rule"/>')
 
 first_chapter = True
 for c in BOOK["chapters"]:
     # switching to the Chapter master page forces the next available RIGHT page
-    A(f'<text:p text:style-name="OCS_20_Chapter_20_Number_Break">'
+    A(f'<text:p text:style-name="BK_20_Chapter_20_Number_Break">'
       f'{esc(c["num"]) if c["num"] else ""}</text:p>')
     A(f'<text:h text:style-name="Heading_20_1" text:outline-level="1">{esc(c["title"])}</text:h>')
     first = True
     for b in c["blocks"]:
         if b["kind"] == "subhead":
-            A(P("OCS_20_Subhead", "".join(t for t, _, _ in b["runs"])))
+            A(P("BK_20_Subhead", "".join(t for t, _, _ in b["runs"])))
             first = True
             continue
-        sn = "OCS_20_Lead" if b["kind"] == "lead" else \
-             ("OCS_20_Body_20_First" if first else "OCS_20_Body")
+        sn = "BK_20_Lead" if b["kind"] == "lead" else \
+             ("BK_20_Body_20_First" if first else "BK_20_Body")
         A(P(sn, runs=b["runs"]))
         first = False
     idx = int(c["num"]) - 1 if c["num"] else None
@@ -240,17 +240,17 @@ for c in BOOK["chapters"]:
 
 for title, blocks in (("One More Thing", BOOK["one_more"]),
                       ("About the Author", BOOK["author_bio"])):
-    A(f'<text:p text:style-name="OCS_20_Front_20_Matter_20_Head_Break">{esc(title)}</text:p>')
+    A(f'<text:p text:style-name="BK_20_Front_20_Matter_20_Head_Break">{esc(title)}</text:p>')
     for i, b in enumerate(blocks):
-        A(P("OCS_20_Body_20_First" if i == 0 else "OCS_20_Body", runs=b["runs"]))
+        A(P("BK_20_Body_20_First" if i == 0 else "BK_20_Body", runs=b["runs"]))
 
 # automatic styles that carry the master-page switch (= "start on next right page")
 AUTO = "".join([
-    '<style:style style:name="OCS_20_Chapter_20_Number_Break" style:family="paragraph" '
-    'style:parent-style-name="OCS_20_Chapter_20_Number" style:master-page-name="Chapter">'
+    '<style:style style:name="BK_20_Chapter_20_Number_Break" style:family="paragraph" '
+    'style:parent-style-name="BK_20_Chapter_20_Number" style:master-page-name="Chapter">'
     '<style:paragraph-properties/></style:style>',
-    '<style:style style:name="OCS_20_Front_20_Matter_20_Head_Break" style:family="paragraph" '
-    'style:parent-style-name="OCS_20_Front_20_Matter_20_Head" style:master-page-name="Chapter">'
+    '<style:style style:name="BK_20_Front_20_Matter_20_Head_Break" style:family="paragraph" '
+    'style:parent-style-name="BK_20_Front_20_Matter_20_Head" style:master-page-name="Chapter">'
     '<style:paragraph-properties/></style:style>',
 ])
 
@@ -268,10 +268,10 @@ CONTENT_XML = f'''<?xml version="1.0" encoding="UTF-8"?>
 
 META_XML = f'''<?xml version="1.0" encoding="UTF-8"?>
 <office:document-meta {NS} office:version="1.3"><office:meta>
-<dc:title>The One Call Salesperson: {raw_esc(M["subtitle"])}</dc:title>
+<dc:title>Your Book Title: {raw_esc(M["subtitle"])}</dc:title>
 <dc:creator>{raw_esc(M["author"])}</dc:creator>
 <dc:subject>{raw_esc(M["subtitle"])}</dc:subject>
-<meta:keyword>new home sales</meta:keyword><meta:keyword>sales</meta:keyword>
+<meta:keyword>keyword one</meta:keyword><meta:keyword>keyword two</meta:keyword>
 <meta:keyword>listening</meta:keyword><meta:keyword>trust</meta:keyword>
 </office:meta></office:document-meta>'''
 

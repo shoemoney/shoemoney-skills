@@ -18,7 +18,7 @@ fix them together than to keep re-running individual chapters.
 
 - The reference photo(s) you used for the protagonist
 - A short profile description of the protagonist's distinguishing
-  features (e.g., "completely bald, fair skin, blue eyes, mid-40s,
+  features (e.g., "short gray beard, round glasses, fair skin, mid-40s,
   broad-shouldered solid build")
 - The generated images in `{color_images_dir}` (e.g., `images/chapters/`)
 
@@ -43,8 +43,8 @@ For each generated image, write three lines:
      build but wrong eye color; right face but model added 10 lbs;
      right wardrobe but slightly different facial structure.
    - **MISS** = doesn't look like the reference. Different person.
-     Wrong age, wrong build, wrong hair (added hair on a bald
-     subject), wrong skin tone.
+     Wrong age, wrong build, wrong signature feature (glasses or
+     beard dropped), wrong skin tone.
 
 3. **Notes.** One sentence stating what's right and what's wrong.
 
@@ -58,7 +58,7 @@ For each generated image, write three lines:
 ### ch12-forbidden-gospel.png
 - Should show protagonist: YES
 - Verdict: MISS
-- Notes: Model added a full head of dark hair. Otherwise build and
+- Notes: Model dropped the glasses. Otherwise build and
   age look correct. Wardrobe is appropriate. Setting is good.
 - Regenerate recommendation: YES, with strong_refs
 ```
