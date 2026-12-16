@@ -1,6 +1,10 @@
 import re, json, html
 
-XML = "/private/tmp/claude-502/-Users-shoemoney-Projects-juliesbook/e7a150fd-9f02-46e4-9d59-cd4e7affdfc9/scratchpad/dx/word/document.xml"
+import sys
+
+if len(sys.argv) < 2:
+    sys.exit("usage: extract.py <path/to/unzipped-docx>/word/document.xml")
+XML = sys.argv[1]
 d = open(XML, encoding="utf8").read()
 body = d[d.index("<w:body>"):]
 paras = re.findall(r"<w:p\b[^>]*>.*?</w:p>|<w:p\b[^>]*/>", body, re.S)

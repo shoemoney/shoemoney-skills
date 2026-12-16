@@ -1,15 +1,28 @@
 ---
 name: kdp-book-launch
-description: Use when the user wants to take a manuscript through a full KDP (Amazon Kindle Direct Publishing) launch — editorial review, AI-generated chapter illustrations, cover art with baked-in title text, EPUB + paperback PDF + hardcover PDF builds, full cover wraps, bonus visual companion PDF, social media graphic pack, and launch collateral (KDP listing, press release, ads, A+ Content). Works for thrillers, memoirs, nonfiction, fiction — the framework is genre-agnostic.
+description: "Prepare and launch Amazon KDP books; use for manuscript formatting, EPUB and print PDF builds, cover wraps, upload packages or launch collateral."
 ---
 
 # kdp-book-launch
 
-End-to-end runbook for taking a finished manuscript through an Amazon KDP launch. The skill wraps a parameterized Python toolkit, prompt templates, and methodology docs that survived a real production launch (the "Jeremy Christ" thriller — see *Reference Implementation* at the bottom).
+
+## Manuscript build and upload package
+
+For any Amazon KDP job, including a single interior, cover, spine-width or EPUB task, use this skill. Read the complete [manuscript build guide](references/manuscript-build.md) before formatting or packaging. It preserves the full manuscript-to-upload workflow, geometry rules, verification, editable formats and handover steps.
+
+- [KDP measurements](references/kdp-specs.md) and [toolchain gotchas](references/gotchas.md): read before layout or debugging.
+- [Build scripts](scripts/): manuscript extraction, typography, print pagination, covers, EPUB, DOCX/ODT, verification, packaging, listing and source shipping.
+- [Book config template](assets/book.json.template), [worked config](assets/book.json.example) and [handover orientation template](assets/AGENTS.md.template).
+
+Paths such as `scripts/`, `assets/` and `references/` in the build guide refer to this skill root. Copy the needed scripts and assets into the book's working project before using its relative commands. Keep the manuscript-build `book.json` config separate from the launch toolkit's `_launch_config.json`; they are different pipelines. The manuscript-build scripts may need manuscript-specific classification and layout changes. Its shipped `build/all.sh` is a per-book driver from the working project; create that driver for the chosen pipeline before testing the delivered rebuild.
+
+The manuscript build guide governs production geometry, final page counts, clean EPUB validation and upload packaging for both pipelines. The five-phase workflow below adds editorial review, illustrations and launch collateral.
+
+End-to-end runbook for taking a finished manuscript through an Amazon KDP launch. The skill wraps a parameterized Python toolkit, prompt templates, and methodology docs that survived a real production launch of an illustrated novel (see *Reference Implementation* at the bottom).
 
 > **Built on Get Shit Done (GSD)** by [TÂCHES](https://github.com/gsd-build) — https://github.com/gsd-build/get-shit-done. This skill assumes GSD's `/gsd-*` slash commands and `.planning/` artifact structure are available. If they aren't, install GSD first: `npx get-shit-done-cc@latest`. The framework architecture, parallel subagent dispatch, atomic-commit guarantees, and five-command workflow loop all come from GSD. This skill is a domain-specific extension that plugs into them.
 
-This skill ORCHESTRATES — it does the editorial polish, the AI image generation, the cover production, the launch-collateral packaging. It does NOT itself build the EPUB / PDF. For that it shells out to the [`kdp-book-generator`](https://www.npmjs.com/package/kdp-book-generator) Node CLI (which the user has a local checkout of at `~/Projects/kdp-book-generator/`).
+This skill includes the manuscript-build Python pipeline linked above as well as an illustrated launch pipeline. The illustrated pipeline uses the [`kdp-book-generator`](https://www.npmjs.com/package/kdp-book-generator) Node CLI (which the user has a local checkout of at `$HOME/Projects/kdp-book-generator/`).
 
 ---
 
@@ -92,7 +105,7 @@ brew install pandoc imagemagick epubcheck
 
 **Other tools:**
 - **Google Chrome / Chromium** — `build_print_pdf.py` shells out to headless Chrome to render the print PDF. The skill defaults to the macOS Chrome path; override with `--chrome` or `$CHROME_BIN`.
-- **kdp-book-generator (Node)** — local checkout at `~/Projects/kdp-book-generator/`. The skill shells out to it for the actual EPUB build.
+- **kdp-book-generator (Node)** — local checkout at `$HOME/Projects/kdp-book-generator/`. The skill shells out to it for the actual EPUB build.
 
 ---
 
@@ -110,7 +123,7 @@ Schema highlights:
 - `social` — quotes, comp titles, premise text used by the social pack
 - `pdf_metadata` — passed through to `postprocess.py`
 
-EVERY script in `scripts/` reads from this config. You shouldn't need to edit any script directly to launch a book — edit the JSON.
+The illustrated launch scripts read this config. The manuscript-build scripts use `book.json` instead; see the manuscript build guide above. Configure the selected pipeline and adapt manuscript-specific layout where required.
 
 ---
 
@@ -164,7 +177,7 @@ Goal: one finished color illustration per chapter.
    export OPENROUTER_API_KEY=sk-or-v1-...
    python3 ~/.claude/skills/kdp-book-launch/scripts/generate_chapter_images.py {first-slug}
    ```
-   Cost: ~$0.14. **GATE** — does the protagonist look like the reference? If no, see `references/cover-regen-troubleshooting.md` ("model added hair to a bald subject" etc).
+   Cost: ~$0.14. **GATE** — does the protagonist look like the reference? If no, see `references/cover-regen-troubleshooting.md` ("model dropped a signature feature" etc).
 
 4. **Generate all chapters:**
    ```bash
@@ -221,7 +234,7 @@ Goal: shippable EPUB + paperback PDF + hardcover PDF.
 
 2. **Run kdp-book-generator** (the separate Node CLI) for EPUB:
    ```bash
-   cd ~/Projects/kdp-book-generator
+   cd <KDP_BOOK_GENERATOR_REPO>
    node dist/cli/index.js generate /path/to/_build_book.md --format kindle --output /path/to/dist/book.epub
    ```
    (`--format kindle` is what actually produces an EPUB — see `node dist/cli/index.js generate --help` for the rest of the flags.)
@@ -308,7 +321,7 @@ A condensed index — full detail in `references/cover-regen-troubleshooting.md`
 
 | Symptom | Fix |
 |---|---|
-| Model adds hair to a bald protagonist | Set `use_strong_refs: true` on that chapter, regen with `--force` |
+| Model drops a signature feature (glasses, beard) from the protagonist | Set `use_strong_refs: true` on that chapter, regen with `--force` |
 | Text appearing in image where it shouldn't | Strengthen NEGATIVE block; rename text-associated objects ("journal" not "Bible") |
 | Wrong subject (model drew a stranger) | Verify `has_protagonist` flag; populate `custom_refs` for non-protagonist chapters |
 | Face in shadow / unrecognizable | Add "face must be clearly lit and recognizable" to LIGHTING block |
@@ -394,7 +407,7 @@ python3 ~/.claude/skills/kdp-book-launch/scripts/compose_cover_wrap.py --page-co
 
 # Phase 4 - build & compile
 python3 ~/.claude/skills/kdp-book-launch/scripts/build_book_md.py
-node ~/Projects/kdp-book-generator/dist/cli/index.js generate _build_book.md --format kindle --output dist/book.epub
+node <KDP_BOOK_GENERATOR_REPO>/dist/cli/index.js generate _build_book.md --format kindle --output dist/book.epub
 python3 ~/.claude/skills/kdp-book-launch/scripts/epub_embed_images.py dist/book.epub
 epubcheck dist/book.epub
 python3 ~/.claude/skills/kdp-book-launch/scripts/build_book_md.py --print
@@ -414,15 +427,15 @@ cp ~/.claude/skills/kdp-book-launch/templates/kdp-listing.md.template .planning/
 
 ## Reference implementation
 
-The full production run that this skill was extracted from lives at `~/Projects/JeremyChrist/` (a religious-conspiracy thriller). When you need to see "how does this look when it works":
+The full production run that this skill was extracted from was an illustrated novel. When you build your own project, produce the equivalent artifacts under `<BOOK_REPO>/` so you can see "how does this look when it works":
 
-- A worked launch_config: see the `_book_config.json` and the chapter slug map at the top of `JeremyChrist/build_book_md.py`
-- A 24-finding editorial read: `JeremyChrist/.planning/notes/MANUSCRIPT-NOTES.md`
-- A worked likeness audit: `JeremyChrist/.planning/notes/IMAGE-AUDIT.md`
-- A worked religion-canon audit: `JeremyChrist/.planning/notes/RELIGION-AUDIT.md`
-- A worked KDP listing: `JeremyChrist/.planning/kdp-listing.md`
-- Worked launch collateral: `JeremyChrist/.planning/launch/*.md`
-- 21 worked chapter prompts: `JeremyChrist/prompts/chapters/*.txt`
-- Worked cover prompts: `JeremyChrist/prompts/Covers/front-prompt.txt`, `back-prompt.txt`
+- A launch_config: the `_book_config.json` and the chapter slug map at the top of `<BOOK_REPO>/build_book_md.py`
+- A 24-finding editorial read: `<BOOK_REPO>/.planning/notes/MANUSCRIPT-NOTES.md`
+- A likeness audit: `<BOOK_REPO>/.planning/notes/IMAGE-AUDIT.md`
+- A canon audit: `<BOOK_REPO>/.planning/notes/CANON-AUDIT.md`
+- A KDP listing: `<BOOK_REPO>/.planning/kdp-listing.md`
+- Launch collateral: `<BOOK_REPO>/.planning/launch/*.md`
+- One prompt file per chapter illustration: `<BOOK_REPO>/prompts/chapters/*.txt`
+- Cover prompts: `<BOOK_REPO>/prompts/Covers/front-prompt.txt`, `back-prompt.txt`
 
-These are PROJECT-SPECIFIC artifacts — they're the worked examples of the pattern, not the pattern itself. Don't copy from them verbatim into a new project. Use the templates in this skill, then look at the JeremyChrist files only to see the level of specificity that worked.
+These are PROJECT-SPECIFIC artifacts: the worked examples of the pattern, not the pattern itself. Use the templates in this skill, then write your own at that level of specificity.

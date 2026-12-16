@@ -285,7 +285,7 @@ verification.
 - **Ghost layer.** If the "art" you embed at print resolution is the *ebook JPEG* (which already
   has the title baked in) and you then draw the typography again, every line appears twice and an
   old tagline shows through the new one. Build the print wrap from the text-free art only. Check:
-  `pdftotext` shows one "AiBook", but the render is what proves it.
+  `pdftotext` shows one "<Title>", but the render is what proves it.
 - **Resolution is per embedded image, not per PDF.** A 13 x 9 in wrap can embed a 1024 x 1536
   front (164 dpi) next to a 2172 x 724 strip (350 dpi). Check each: regex `/Width` `/Height` per
   `/Subtype /Image`, divide by placed inches; or `pdfimages -list`.
@@ -302,7 +302,7 @@ verification.
 
 ## Photographs in a book interior: four things that bite
 
-Measured 2026-09-10 while placing three family photos into a 6x9 interior.
+Measured 2026-09-10 while placing three photos into a 6x9 interior.
 
 ### PIL silently ignores EXIF rotation
 
@@ -361,3 +361,23 @@ Worse, a sibling branch in the same file already had the correct derived form
 was positioned or sized relative to it** — not just the one you were fixing. And when a file
 contains both a derived and a hardcoded version of the same measurement, the hardcoded one is
 the bug waiting to happen.
+
+## pandoc + WeasyPrint interior path: four silent corruptions (2026-09-20)
+
+Alternative to the Chrome path above; a memoir shipped this way in one evening. Each of these
+rendered a PDF with exit 0.
+
+- **`$` in prose is a math delimiter.** pandoc's default markdown enables `tex_math_dollars`; "$17
+  million … `$f`" became one `<span class="math inline">` swallowing a paragraph. Read with
+  `-f markdown-tex_math_dollars` for any book with dollar amounts.
+- **Footnote ids collide across chapters.** Running pandoc per chapter (to keep notes per chapter)
+  gives every chapter `fn1/fnref1/#footnotes`; concatenated, WeasyPrint warns "Anchor defined twice"
+  and links jump to the wrong chapter. Prefix ids per chapter (`ch3-fn1`). For a single-pass EPUB,
+  prefix the `[^N]` labels in the markdown instead ("Duplicate note reference" otherwise).
+- **`string-set` on an `<h1>` with two spans concatenates their text with no space** → running head
+  "CHAPTER ONETAPPING PENCIL". Put `string-set` on the inner title span.
+- **Flexbox dot leaders render on some TOC rows only.** Use an absolutely positioned dotted rule
+  behind white-backed label and page-number spans; `target-counter(attr(href), page)` itself works.
+- Also: `.footnote-back` ↩︎ has no glyph in Georgia (tofu boxes) — `display:none` for print;
+  `text-wrap: balance` is ignored. Prove every one of these by rendering pages with `pdftoppm` and
+  looking; epubcheck and KDP's "Manuscript check complete" catch none of them.

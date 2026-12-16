@@ -80,7 +80,7 @@ Use separate output directories per format.
 **`doc.styles.add_style(name)` throws on builtin names**, and some names you would
 never expect are builtins — `"Book Title"` is a builtin *character* style, so
 adding it returns a `CharacterStyle` with no `paragraph_format` and blows up
-later with a confusing `AttributeError`. Prefix custom style names (`OCS Body`)
+later with a confusing `AttributeError`. Prefix custom style names (`BK Body`)
 and only reuse a builtin deliberately — `Heading 1` should be reused, because
 `STYLEREF` and the TOC field key off it.
 

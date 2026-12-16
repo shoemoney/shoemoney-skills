@@ -164,7 +164,7 @@ against the sampled brand palette, reusing the real author photo cropped from
 `back cover.png` at pixel coords `(556, 4012, 960, 4608)`.
 
 The **spine was rebuilt**, not reused. `spine.png` in the original assets was a
-mockup at the wrong aspect ratio, and its author name read "JULIE NEIL" — one L.
+mockup at the wrong aspect ratio, and its author name was misspelled.
 The rebuilt spine is spelled correctly and sizes its type from the available safe
 band rather than a fixed guess.
 
@@ -253,7 +253,7 @@ check here first.
   chapter title onto versos. Fixed with two master pages chained by
   `style:next-style-name`.
 - **python-docx:** `"Book Title"` is a builtin *character* style — adding it
-  returns something with no `paragraph_format`. Custom styles are prefixed `OCS`.
+  returns something with no `paragraph_format`. Custom styles are prefixed `BK`.
 
 ---
 

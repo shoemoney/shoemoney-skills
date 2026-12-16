@@ -105,7 +105,7 @@ def main():
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
-            "HTTP-Referer": "https://github.com/shoemoney/gsd-book-skill",
+            "HTTP-Referer": "https://github.com/",
             "X-Title": f"{cfg.get('title','Book')} front cover gen",
         },
         method="POST",

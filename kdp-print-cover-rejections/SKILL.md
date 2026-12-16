@@ -147,12 +147,12 @@ them, and re-derive the spine from page count after *any* interior rebuild.
 
 ## Ghost copy: art with text baked in
 
-The front art of a cover must be the **text-free** render. On 2026-09-10 the AiBook cover
+The front art of a cover must be the **text-free** render. On one launch the cover
 build was invoked as `v8` alone; the variant logic fell through to `cover-ebook.jpg`, the
 finished ebook cover with the OLD title, strapline and byline baked in. The new type was drawn
 over it, and everywhere the two did not overlap exactly, the old copy showed through faint and
 grey. It survived three sessions, a commit, a KDP hardcover upload, and every measurement
-script, because every check measured geometry. Jeremy caught it by eye.
+script, because every check measured geometry. The author caught it by eye.
 
 **What does not catch it:** OCR. Tesseract read nothing from the ghosted composite, and read
 nothing from the baked JPEG either (display type, white on dark). Do not build a guard on OCR.
@@ -180,3 +180,23 @@ was checked against the page count after the loop.
 **Rule:** after every cover build, `pdfinfo` the file you meant to write and compare the width to
 `2*edge + 2*trim + spine` computed from the page count. Never trust the loop's echo. And pass
 flags unquoted, or better, make the script refuse unknown argv.
+
+## AI-generated "full wrap" concept art cannot be uploaded as the wrap (2026-09-20)
+
+An image model asked for a paperback wrap draws a spine ~8% of the width (0.6 in) because that is
+what wraps look like in its training data. A 129-page book has a 0.32 in spine. Uploaded as-is,
+the previewer with Guides on showed the spine lettering crossing the fold lines onto both panels,
+and the title's left edge clipped at the spine — invisible in the flat PNG, obvious in the guides.
+The art also had **no side margins**: title started at pixel 0, subtitle ended at the last pixel,
+so any full-bleed placement clips text and shifting it only moves the clip to the other edge.
+
+Fix that worked: treat the AI render as a **front-panel raster only**. Crop the front panel, scale it
+to `trim_w − 2×0.25` in (5.5 in on a 6 in trim), centre it, feather the outer ~36 px into a
+background sampled from the art's own edge rows (`magick … -crop … -resize 1x1! -format %[hex:…]`),
+and **typeset the back and spine in HTML → WeasyPrint** at `@page { size: <wrap_w>in <wrap_h>in }`.
+Build the wrap from page count every time (`build_cover_wrap.py <pages> paperback`).
+
+Two content traps in the same art: the model baked a **pull-quote that had been edited out of the
+manuscript** ("I wasn't superhuman anymore…") onto the back cover — re-verify every cover quote against
+the final text after any editing pass; and **Real-ESRGAN `face_enhance` (GFPGAN) airbrushes a real
+person's face into wax** — for portrait covers run it with `face_enhance: false` and compare crops.

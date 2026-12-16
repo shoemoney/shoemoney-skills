@@ -10,9 +10,9 @@
 
 # 🧠 shoemoney-skills
 
-**The keeper vault.** Twenty-three skills for Claude Code and compatible agents, including LFSM — Learn From ShoeMoney.
+**The keeper vault.** Twenty-eight skills for Claude Code and compatible agents, including LFSM — Learn From ShoeMoney.
 
-[![skills](https://img.shields.io/badge/skills-23-blueviolet?style=for-the-badge&logo=anthropic)](#-the-skills)
+[![skills](https://img.shields.io/badge/skills-28-blueviolet?style=for-the-badge&logo=anthropic)](#-the-skills)
 [![status](https://img.shields.io/badge/status-production--used-success?style=for-the-badge)](#-the-skills)
 [![python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-prerequisites)
 [![node](https://img.shields.io/badge/node-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)](#-prerequisites)
@@ -52,7 +52,7 @@ Install just LFSM after checking for an existing customized installation: `bash 
 
 - [🎯 The skills](#-the-skills)
   - 🔁 Session: [refresh-resume](#-refresh-resume) · [pickup](#-pickup) · [get-skillz](#-get-skillz) · [scopecreep](#-scopecreep) · [autoresearch](#-autoresearch)
-  - ✍️ Publishing: [ghostwriter](#️-ghostwriter) · [build-ebook-kdp](#-build-ebook-kdp) · [kdp-book-launch](#-kdp-book-launch) · [kdp-print-cover-rejections](#-kdp-print-cover-rejections) · [md-to-pdf-render](#-md-to-pdf-render) · [going-public-audit](#-going-public-audit) · [publish-skills-repo](#-publish-skills-repo)
+  - ✍️ Publishing: [ghostwriter](#️-ghostwriter) · [build-ebook-kdp](#-build-ebook-kdp) · [kdp-book-launch](#-kdp-book-launch) · [kdp-print-cover-rejections](#-kdp-print-cover-rejections) · [md-to-pdf-render](#-md-to-pdf-render) · [book-jury-loop](#-more-book-skills) · [book-rewrite-workflows](#-more-book-skills) · [kdp-title-recovery-and-ui](#-more-book-skills) · [proofreader](#-more-book-skills) · [free-book-outreach](#-more-book-skills) · [going-public-audit](#-going-public-audit) · [publish-skills-repo](#-publish-skills-repo)
   - 🎮 Games & front-end: [walkthrough](walkthrough/) · [tripple-a-gamedev](#-tripple-a-gamedev) · [picaso](#-picaso) · [design-jury-loop](#️-design-jury-loop)
   - 🧑‍🔧 Personas: [maria](#-maria) · [taytay](#-taytay) · [im5](#-im5)
   - 🧠 Judgement: [matrix-council](#️-matrix-council) · [walk-the-funnel](#-walk-the-funnel)
@@ -76,7 +76,7 @@ Install just LFSM after checking for an existing customized installation: `bash 
 
 A **Claude Code skill** is a folder with a `SKILL.md` in it. Claude reads the frontmatter to decide *when* to use it, then follows the body as a playbook. Add scripts, and the skill can shell out to real tools instead of guessing.
 
-This repo is the curated cut: **twenty-three reusable skills**, not a dump of everything ever written. Each one lives in its own folder and can be installed on its own.
+This repo is the curated cut: **twenty-eight reusable skills**, not a dump of everything ever written. Each one lives in its own folder and can be installed on its own.
 
 | 🔥 Why these skills | |
 |---|---|
@@ -136,6 +136,11 @@ flowchart TD
 | ✍️ [`kdp-book-launch`](#-kdp-book-launch) | Full launch: covers, chapter art, editorial pass, listing, social pack | `/kdp-book-launch` | ✅ image gen | phased |
 | ✍️ [`kdp-print-cover-rejections`](#-kdp-print-cover-rejections) | Diagnose and fix a paperback or hardcover cover KDP keeps rejecting | "my cover got rejected" | ❌ | ❌ |
 | ✍️ [`md-to-pdf-render`](#-md-to-pdf-render) | Markdown or HTML → print-quality paginated PDF on macOS | "render this to PDF" | ❌ | ❌ |
+| ✍️ [`book-jury-loop`](#-more-book-skills) | Outside models score the whole manuscript; editors fix what they name, until 10/10 or no movement | "jury the manuscript" | ✅ OpenRouter | rounds |
+| ✍️ [`book-rewrite-workflows`](#-more-book-skills) | Expand a rough manuscript into a book, or copy-edit one with diff-verified, errors-only edits | "expand this book" / "fix the grammar" | ❌ | ❌ |
+| ✍️ [`kdp-title-recovery-and-ui`](#-more-book-skills) | Recover a suppressed KDP title with lost source, and drive the KDP web UI | "my book is suppressed" | ❌ | ❌ |
+| ✍️ [`proofreader`](#-more-book-skills) | Multi-pass proofreading of markdown chapters before a KDP resubmission | "proofread this book" | ❌ | ❌ |
+| ✍️ [`free-book-outreach`](#-more-book-skills) | Get a free book onto curated lists: awesome-list PRs, curator emails, directories | "get it listed" | ❌ | ❌ |
 | ✍️ [`going-public-audit`](#-going-public-audit) | Sweep a repo for secrets, LAN paths, and your own name before flipping it public | `/going-public-audit` | ❌ | ❌ |
 | ✍️ [`publish-skills-repo`](#-publish-skills-repo) | Curate skills out of a private library into a public repo without leaking, breaking, or misdescribing them | "add skill X to the repo" | ❌ | ❌ |
 | 🎬 [`walkthrough`](walkthrough/) | Turn real product captures into a narrated HD video and SRT | `/walkthrough Product Name` | No for local use | No |
@@ -964,6 +969,20 @@ References cover the phase checklist, KDP trim and spine specs, a six-block prom
 **Gotchas:** the model adds hair to a bald subject → `use_strong_refs: true` and regenerate with `--force`. Text appears in the image → strengthen the negative block. `OPF-014: Image not found` → re-run `epub_embed_images.py`.
 
 </details>
+
+---
+
+### 📚 More book skills
+
+> **The rest of the publishing kit: score, rewrite, proofread, recover, and spread a book.**
+
+| Skill | What it does |
+|---|---|
+| `book-jury-loop` | A panel of outside models scores the whole manuscript; editors and a ghostwriter fix what the panel names; repeat until every criterion is 10 or two rounds show no movement. Needs `OPENROUTER_API_KEY`. |
+| `book-rewrite-workflows` | Two Workflow shapes: EXPAND a rough manuscript (architect → per-chapter write, unslop, fact audit, patch → continuity barrier) and COPY-EDIT a published one (Sonnet edit → Opus diff-verify that reverts any meaning or voice change). |
+| `kdp-title-recovery-and-ui` | Recover a title whose source is lost (previewer scrape + OCR, mail attachments) and drive kdp.amazon.com with Playwright without tripping its custom widgets. |
+| `proofreader` | Multi-pass proofreading for plain-markdown chapters, built for OCR-recovered manuscripts and KDP resubmissions. |
+| `free-book-outreach` | List a free book with the people who curate reading lists, with cheap gates that reject dead or paid lists before you write anything. |
 
 ---
 

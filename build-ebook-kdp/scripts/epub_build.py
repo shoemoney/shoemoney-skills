@@ -5,8 +5,8 @@ from typo import smart, smart_runs
 BOOK = json.load(open("build/book.json"))
 M = BOOK["meta"]
 PROMPTS = json.load(open("build/prompts.json"))
-UID = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "onecallsalesperson-neill-2026"))
-OUT = "dist/2_KINDLE/OneCallSalesperson_Kindle.epub"
+UID = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "yourbook-author-2026"))
+OUT = "dist/2_KINDLE/YourBook_Kindle.epub"
 
 def esc(s): return html.escape(smart(s), quote=False)
 
@@ -71,7 +71,7 @@ files = {}
 # cover
 files["text/cover.xhtml"] = page("Cover",
     '<div style="text-align:center;margin:0;padding:0">'
-    '<img class="cover" src="../images/cover.jpg" alt="The One Call Salesperson"/></div>',
+    '<img class="cover" src="../images/cover.jpg" alt="Your Book Title"/></div>',
     cls="cover")
 
 files["text/title.xhtml"] = page("Title Page",
@@ -165,7 +165,7 @@ files["content.opf"] = f'''<?xml version="1.0" encoding="utf-8"?>
 <dc:language>en-US</dc:language>
 <dc:date>{M["year"]}-01-01</dc:date>
 <dc:publisher>{esc(M["author"])}</dc:publisher>
-<dc:subject>new home sales</dc:subject><dc:subject>sales</dc:subject>
+<dc:subject>subject one</dc:subject><dc:subject>subject two</dc:subject>
 <dc:subject>listening</dc:subject><dc:subject>trust</dc:subject>
 <dc:description>Stop selling. Start listening.</dc:description>
 <meta property="dcterms:modified">{M["year"]}-01-01T00:00:00Z</meta>
@@ -190,6 +190,6 @@ with zipfile.ZipFile(OUT, "w") as z:
                compress_type=zipfile.ZIP_DEFLATED)
     for name, data in files.items():
         z.writestr("OEBPS/" + name, data, compress_type=zipfile.ZIP_DEFLATED)
-    z.write("dist/4_COVER_PARTS/OneCallSalesperson_EbookCover_1600x2560.jpg", "OEBPS/images/cover.jpg",
+    z.write("dist/4_COVER_PARTS/YourBook_EbookCover_1600x2560.jpg", "OEBPS/images/cover.jpg",
             compress_type=zipfile.ZIP_DEFLATED)
 print("wrote", OUT, f"({len(files)+2} files)")

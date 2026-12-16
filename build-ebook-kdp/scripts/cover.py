@@ -124,26 +124,21 @@ def build_front(w_in=None, h_in=None):
 
 # ----------------------------------------------------------------- back ----
 BACK_COPY = dict(
-    headline="What if the secret to becoming the best new home salesperson "
-             "isn’t saying the right thing—but listening to the right people?",
-    para1=[("In ", "reg", INK), ("The One Call Salesperson", "bi", NAVY),
-           (", award-winning new home sales expert Julie Neill shares the real-world "
-            "lessons, stories, and mindset that helped her win Salesperson of the Year "
-            "with her current builder—in ", "reg", INK),
-           ("only eight months, not twelve", "bold", NAVY), (".", "reg", INK)],
-    para2=[("I won Salesperson of the Year with my current builder. I did it in ", "reg", INK),
-           ("8 months", "bold", NAVY), (" – not 12.", "reg", INK)],
-    kicker="That’s not luck. That’s a better way to sell.",
+    headline="A one-sentence hook that poses the reader's central question?",
+    para1=[("In ", "reg", INK), ("Your Book Title", "bi", NAVY),
+           (", <Author Name> shares <what the book delivers: lessons, stories, method>—", "reg", INK),
+           ("<the headline result or promise>", "bold", NAVY), (".", "reg", INK)],
+    para2=[("<One short, true sentence in the author's voice that backs up the promise.>", "reg", INK)],
+    kicker="<A short kicker line.>",
     barlabel="IN THIS BOOK, YOU’LL LEARN HOW TO:",
-    bullets=["Build trust by making people feel safe and heard",
-             "Turn tough conversations into stronger relationships",
-             "Handle objections with calm, confidence, and empathy",
-             "Stay persistent without being pushy",
-             "Be the person buyers call—now and for years to come",
-             "Sell more homes by putting people first"],
-    bio="is an award-winning new home sales expert known for her results, "
-        "integrity, and ability to connect with people on a real level.",
-    quote="“Don’t be the salesperson they’re avoiding.\nBe the person they call.”",
+    bullets=["<Benefit one>",
+             "<Benefit two>",
+             "<Benefit three>",
+             "<Benefit four>",
+             "<Benefit five>",
+             "<Benefit six>"],
+    bio="<one-sentence author bio, continuing the name set above it>.",
+    quote="“<A short pull quote.>”",
 )
 
 def build_back():
@@ -164,7 +159,7 @@ def build_back():
         name=font("Oswald-Bold", 20), bio=font("SourceSans3-Regular", 9.5),
         q=font("SourceSans3-Bold", 10.0),
     )
-    big, _ = fit_font("Oswald-Bold", "SALESPERSON", px(3.05))
+    big, _ = fit_font("Oswald-Bold", "TITLE", px(3.05))
     fonts["big"] = big
 
     def rules_around(text, f, y_cap, track):
@@ -180,7 +175,7 @@ def build_back():
     y = px(0.44)
     y += rules_around("THE", fonts["the"], y, px(0.05)) + px(0.16)
 
-    for word, col in (("ONE CALL", NAVY), ("SALESPERSON", GOLD)):
+    for word, col in (("YOUR BOOK", NAVY), ("TITLE", GOLD)):
         d.text((cx, y - cap_top(big, word)), word, font=big, fill=col, anchor="ma")
         y += cap_h(big, word) + px(0.075)
     y += px(0.10)
@@ -241,7 +236,7 @@ def build_back():
     tx = pxl + pw + px(0.20)
     tW = R + px(0.10) - tx
     ty = y + px(0.14)
-    nm = "JULIE NEILL"
+    nm = "AUTHOR NAME"
     d.text((tx, ty - cap_top(fonts["name"], nm)), nm, font=fonts["name"], fill=(219, 163, 48))
     ty += cap_h(fonts["name"], nm) + px(0.10)
     for ln in wrap_words(d, BACK_COPY["bio"], fonts["bio"], tW):
@@ -272,19 +267,19 @@ def build_spine(spine_w=None, spine_h=None, margin=0.0625):
     while True:
         f = font("Oswald-Bold", size)
         asc, desc = f.getmetrics()
-        if f.getbbox("THEONECALLSALESPERSON")[3] - f.getbbox("THEONECALLSALESPERSON")[1] > band*0.94:
+        if f.getbbox("YOURBOOKTITLE")[3] - f.getbbox("YOURBOOKTITLE")[1] > band*0.94:
             size -= 0.25; continue
         break
     f  = font("Oswald-Bold", size)
     fa = font("Oswald-SemiBold", size * 0.92)
     cy = W / 2
-    ty  = cy - cap_h(f,  "THE ONE CALL SALESPERSON") / 2 - cap_top(f,  "THE ONE CALL SALESPERSON")
-    tya = cy - cap_h(fa, "JULIE NEILL") / 2 - cap_top(fa, "JULIE NEILL")
+    ty  = cy - cap_h(f,  "YOUR BOOK TITLE") / 2 - cap_top(f,  "YOUR BOOK TITLE")
+    tya = cy - cap_h(fa, "AUTHOR NAME") / 2 - cap_top(fa, "AUTHOR NAME")
     x = px(0.62)
-    x += draw_tracked(d, (x, ty), "THE ONE CALL ", f, NAVY, track=px(0.004))
-    x += draw_tracked(d, (x, ty), "SALESPERSON", f, GOLD, track=px(0.004))
-    aw = tw(d, "JULIE NEILL", fa, px(0.006))
-    draw_tracked(d, (H - px(0.62) - aw, tya), "JULIE NEILL", fa, NAVY, track=px(0.006))
+    x += draw_tracked(d, (x, ty), "YOUR BOOK ", f, NAVY, track=px(0.004))
+    x += draw_tracked(d, (x, ty), "TITLE", f, GOLD, track=px(0.004))
+    aw = tw(d, "AUTHOR NAME", fa, px(0.006))
+    draw_tracked(d, (H - px(0.62) - aw, tya), "AUTHOR NAME", fa, NAVY, track=px(0.006))
     print(f"   [spine] {spine_w:.3f}in wide, type {size:.2f}pt, "
           f"cap {cap_h(f,'THE')}px, safe band {W - 2*safe}px")
     return strip.rotate(-90, expand=True)
@@ -390,9 +385,9 @@ if __name__ == "__main__":
         os.makedirs(d, exist_ok=True)
     back, back_bottom = build_back()          # designed once at 6x9, padded per binding
     ebook = build_ebook(None)
-    ebook.save("dist/4_COVER_PARTS/OneCallSalesperson_EbookCover_1600x2560.jpg",
+    ebook.save("dist/4_COVER_PARTS/YourBook_EbookCover_1600x2560.jpg",
                quality=95, subsampling=0, dpi=(DPI, DPI))
-    ebook.save("dist/2_KINDLE/OneCallSalesperson_EbookCover_1600x2560.jpg",
+    ebook.save("dist/2_KINDLE/YourBook_EbookCover_1600x2560.jpg",
                quality=95, subsampling=0, dpi=(DPI, DPI))
 
     for binding, folder in (("paperback", "1_PAPERBACK"), ("hardcover", "1b_HARDCOVER")):
@@ -407,7 +402,7 @@ if __name__ == "__main__":
         os.makedirs(f"dist/{folder}", exist_ok=True)
         os.makedirs("dist/4_COVER_PARTS", exist_ok=True)
         tag = f"{binding}_{PAGES}pg"
-        base = f"dist/{folder}/OneCallSalesperson_CoverWrap_6x9_{tag}"
+        base = f"dist/{folder}/YourBook_CoverWrap_6x9_{tag}"
         wrap.save(base + ".pdf", "PDF", resolution=DPI, quality=97, subsampling=0)
         wrap.save(f"dist/4_COVER_PARTS/CoverWrap_{tag}.png", dpi=(DPI, DPI))
         front.save(f"dist/4_COVER_PARTS/front_{tag}.png", dpi=(DPI, DPI))

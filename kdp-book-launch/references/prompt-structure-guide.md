@@ -36,25 +36,25 @@ Goal: make the model render YOUR specific protagonist, not a stock
    truth for identity
 2. Five to seven specific physical features stated in declarative form
    (not "looks like" — say "has X, is Y, is Z")
-3. An anti-instruction list: "Do not slim him down. Do not add hair.
+3. An anti-instruction list: "Do not slim him down. Do not drop signature features.
    Do not change his features."
 4. A goal sentence: "The goal is recognizable likeness — the buyer
    should look at this cover and see a specific real person."
 
-**Example for a bald 45-year-old man:**
+**Example for a 45-year-old man:**
 ```
 SUBJECT — IDENTITY IS CRITICAL: The man in this image MUST be the
 exact same person as the man in the attached reference. He is
 {NAME}, the book's protagonist. Preserve his identity precisely:
-completely bald head, fair skin, blue eyes, mid-40s, broad-shouldered
+short gray beard, round glasses, fair skin, blue eyes, mid-40s, broad-shouldered
 solid build, the same facial structure visible in the reference. Do
-not generate a generic bald man. Do not slim him down or change his
+not generate a generic man. Do not slim him down or change his
 features. This is a portrait of a specific real person and his face
 must be recognizable.
 ```
 
-**Common failure:** model adds hair to a bald subject. Fix: amplify the
-reference signal with 3 bald headshots from different angles, not 1.
+**Common failure:** model drops a signature feature. Fix: amplify the
+reference signal with 3 headshots from different angles, not 1.
 See the `STRONG_REFS` pattern in `generate_chapter_images.py`.
 
 ---
@@ -208,7 +208,7 @@ chapter on the protagonist's likeness, 4-8 attempts on covers.
 2. If still wrong, use the `use_strong_refs` flag in `_launch_config.json`
    so 3-5 references are sent
 3. If STILL wrong, strengthen the SUBJECT block — add another anti-
-   instruction ("do not generate a man with hair under any
+   instruction ("do not generate a man without the glasses under any
    circumstances")
 
 **When the COMPOSITION is wrong:**

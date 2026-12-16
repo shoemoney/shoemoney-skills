@@ -39,7 +39,7 @@ LABELS.setdefault("ch-intro", "Introduction")
 QUOTES["fm-onemore"] = smart("Find the people who make you better.")
 LABELS["fm-onemore"] = "One More Thing"
 QUOTES["fm-end"] = smart("But they will remember how you made them feel.")
-LABELS["fm-end"] = "The One Call Salesperson"
+LABELS["fm-end"] = "Your Book Title"
 
 # ---------- page -> chapter map --------------------------------------------
 order = sorted(PAGENOS.items(), key=lambda kv: kv[1])
@@ -153,13 +153,13 @@ for idx in range(n):
     else:
         writer.pages[-1].merge_page(ov)
 
-writer.add_metadata({"/Title": "The One Call Salesperson: Stop Selling. Start Listening.",
-                     "/Author": "Julie Neill",
-                     "/Subject": "New home sales, listening, and trust",
-                     "/Keywords": "new home sales, sales, homebuilding, listening, trust, sales training",
+writer.add_metadata({"/Title": "Your Book Title: Your Subtitle Here",
+                     "/Author": "Author Name",
+                     "/Subject": "Your subject line",
+                     "/Keywords": "keyword one, keyword two, keyword three",
                      "/Creator": "", "/Producer": ""})
 os.makedirs("dist", exist_ok=True)
-out = "dist/OneCallSalesperson_Interior_6x9_KDP.pdf"
+out = "dist/YourBook_Interior_6x9_KDP.pdf"
 with open(out, "wb") as fh:
     writer.write(fh)
 print(f"{out}: {n} pages")

@@ -149,7 +149,7 @@ A('<section class="page copyright" style="text-align:left">')
 A(f'<div class="cptop">{esc(cp[0])}<br/>{esc(cp[1])}</div>')
 for line in cp[2:]:
     A(f'<p class="cp">{esc(line)}</p>')
-A('<p class="cp" style="margin-top:1.4em">Cover design and author photograph &copy; 2026 Julie Neill.</p>')
+A('<p class="cp" style="margin-top:1.4em">Cover design and author photograph &copy; 2026 Author Name.</p>')
 A('</section>')
 
 A(f'<section class="page dedication"><div class="ded">{esc(BOOK["dedication"])}</div></section>')
@@ -179,24 +179,24 @@ A('</section>')
 
 # ---------- CHAPTERS ----------
 NOTE_PROMPTS = [
- "What did you hear today that you almost talked over?",
- "Who on your list have you not actually called?",
- "Where in your process do people have to perform for you?",
- "Who calls you first when something goes wrong?",
- "What are you telling buyers that is urgency, not information?",
- "Which buyer have you quietly given up on?",
- "Where could you say less and learn more?",
- "What made you lose your calm this week?",
- "Which battle did you win and still lose?",
- "Which “difficult” buyer is just scared?",
- "What do your three closest competitors offer right now?",
- "What do you love about your community? Be specific.",
- "Where are you performing instead of being yourself?",
- "What did a buyer tell you that you should remember?",
- "Who did you meet this week that you didn’t follow up with?",
- "Who walked through and didn’t buy? What do they need?",
- "What did you do this week that won’t pay off until next year?",
- "Are you the salesperson they avoid, or the person they call?",
+ "What stood out most in this chapter?",
+ "What will you do differently this week?",
+ "Who needs to hear this?",
+ "What are you avoiding?",
+ "Where does this apply in your own work?",
+ "What would you tell a friend about this idea?",
+ "What is one small step you can take today?",
+ "What surprised you?",
+ "What do you disagree with, and why?",
+ "What did this remind you of?",
+ "What is the next question this raises?",
+ "What would success look like here?",
+ "What is getting in your way?",
+ "What is one thing you want to remember?",
+ "Who could you ask for help?",
+ "What did you try that did not work?",
+ "What will matter a year from now?",
+ "What is your one takeaway?",
 ]
 
 def notes_page(label, title, prompt):
@@ -238,7 +238,7 @@ A('<section class="fmsec" id="fm-onemore">' + mk('fm-onemore') + '<h1 class="fm"
 for i, b in enumerate(BOOK["one_more"]):
     A(f'<p class="{"first" if i==0 else "noindent"}">{render_runs(b["runs"])}</p>')
 A('<div class="endrule"></div></section>')
-A(notes_page("One More Thing", "", "Who makes you better? Have you told them?"))
+A(notes_page("One More Thing", "", "Who helped you get here? Have you told them?"))
 
 A('<section class="fmsec" id="fm-author">' + mk('fm-author') + '<h1 class="fm">About the Author</h1><div class="fmrule"></div>')
 for i, b in enumerate(BOOK["author_bio"]):
@@ -247,9 +247,9 @@ A('</section>')
 
 A(f'''<section class="page colophon" style="text-align:center;position:relative">''' + mk('fm-end') + '''
 <div style="margin-top:2.5in;font-family:Oswald;font-weight:700;font-size:15pt;
-letter-spacing:.2em;text-transform:uppercase;line-height:1.5">Be the call.</div>
+letter-spacing:.2em;text-transform:uppercase;line-height:1.5">Closing line.</div>
 <div style="font-family:Oswald;font-weight:500;font-size:11pt;letter-spacing:.2em;
-text-transform:uppercase;margin-top:.22in;color:#333">Be The One Call Salesperson.</div>
+text-transform:uppercase;margin-top:.22in;color:#333">Your closing tagline.</div>
 <div style="width:.6in;height:2pt;background:#000;margin:.34in auto 0"></div>
 </section>''')
 

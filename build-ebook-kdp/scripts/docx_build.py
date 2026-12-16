@@ -83,25 +83,25 @@ def build():
     st.append(el("w:evenAndOddHeaders", **{"w:val": "1"}))
 
     S = dict(
-        BodyFirst=style(doc, "OCS Body First", align=WD_ALIGN_PARAGRAPH.JUSTIFY),
-        Body=style(doc, "OCS Body", align=WD_ALIGN_PARAGRAPH.JUSTIFY, indent=0.22),
-        Lead=style(doc, "OCS Lead", bold=True, space_before=8, space_after=8),
-        Sub=style(doc, "OCS Subhead", font=DISP_FONT, size=11, bold=True, caps=True,
+        BodyFirst=style(doc, "BK Body First", align=WD_ALIGN_PARAGRAPH.JUSTIFY),
+        Body=style(doc, "BK Body", align=WD_ALIGN_PARAGRAPH.JUSTIFY, indent=0.22),
+        Lead=style(doc, "BK Lead", bold=True, space_before=8, space_after=8),
+        Sub=style(doc, "BK Subhead", font=DISP_FONT, size=11, bold=True, caps=True,
                   space_before=16, space_after=5, keep_with_next=True),
-        ChapNum=style(doc, "OCS Chapter Number", font=DISP_FONT, size=44, bold=True,
+        ChapNum=style(doc, "BK Chapter Number", font=DISP_FONT, size=44, bold=True,
                       align=WD_ALIGN_PARAGRAPH.CENTER, space_before=54, space_after=2, line=1.0),
         ChapTitle=style(doc, "Heading 1", font=DISP_FONT, size=17, bold=True, caps=True,
                         align=WD_ALIGN_PARAGRAPH.CENTER, space_before=6, space_after=30,
                         line=1.25, keep_with_next=True, base="Heading 1"),
-        FMHead=style(doc, "OCS Front Matter Head", font=DISP_FONT, size=15, bold=True, caps=True,
+        FMHead=style(doc, "BK Front Matter Head", font=DISP_FONT, size=15, bold=True, caps=True,
                      align=WD_ALIGN_PARAGRAPH.CENTER, space_before=44, space_after=24,
                      keep_with_next=True),
-        Center=style(doc, "OCS Centered", align=WD_ALIGN_PARAGRAPH.CENTER, space_after=10),
-        Fine=style(doc, "OCS Copyright", size=8.5, line=1.28, space_after=7),
-        TitleBig=style(doc, "OCS Book Title", font=DISP_FONT, size=30, bold=True, caps=True,
+        Center=style(doc, "BK Centered", align=WD_ALIGN_PARAGRAPH.CENTER, space_after=10),
+        Fine=style(doc, "BK Copyright", size=8.5, line=1.28, space_after=7),
+        TitleBig=style(doc, "BK Book Title", font=DISP_FONT, size=30, bold=True, caps=True,
                        align=WD_ALIGN_PARAGRAPH.CENTER, line=1.05, space_after=0),
-        TOCLine=style(doc, "OCS Contents", size=10.5, line=1.28, space_after=4),
-        NotesHead=style(doc, "OCS Notes Head", font=DISP_FONT, size=14, bold=True, caps=True,
+        TOCLine=style(doc, "BK Contents", size=10.5, line=1.28, space_after=4),
+        NotesHead=style(doc, "BK Notes Head", font=DISP_FONT, size=14, bold=True, caps=True,
                         align=WD_ALIGN_PARAGRAPH.CENTER, space_before=18, space_after=6),
     )
 
@@ -126,38 +126,38 @@ def build():
         doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
     # ---------------- front matter ----------------
-    para("OCS Book Title", M["title_line1"] + "\n" + M["title_line2"])
+    para("BK Book Title", M["title_line1"] + "\n" + M["title_line2"])
     pagebreak()
-    para("OCS Book Title", M["title_line1"] + "\n" + M["title_line2"])
-    p = para("OCS Centered", M["subtitle"]); p.runs[0].italic = True
-    para("OCS Centered", "")
-    para("OCS Centered", M["author"])
+    para("BK Book Title", M["title_line1"] + "\n" + M["title_line2"])
+    p = para("BK Centered", M["subtitle"]); p.runs[0].italic = True
+    para("BK Centered", "")
+    para("BK Centered", M["author"])
     pagebreak()
     for line in [l for l in BOOK["copyright"] if l.strip()]:
-        para("OCS Copyright", line)
+        para("BK Copyright", line)
     pagebreak()
-    para("OCS Front Matter Head", "Dedication")
-    p = para("OCS Centered", BOOK["dedication"]); p.runs[0].italic = True
+    para("BK Front Matter Head", "Dedication")
+    p = para("BK Centered", BOOK["dedication"]); p.runs[0].italic = True
     pagebreak()
 
-    para("OCS Front Matter Head", "Contents")
-    tp = doc.add_paragraph(style="OCS Contents")
+    para("BK Front Matter Head", "Contents")
+    tp = doc.add_paragraph(style="BK Contents")
     field(tp, r' TOC \o "1-1" \h \z \u ')
     pagebreak()
 
-    para("OCS Front Matter Head", "A Note of Gratitude")
+    para("BK Front Matter Head", "A Note of Gratitude")
     for i, b in enumerate(BOOK["gratitude"]):
-        para("OCS Body First" if i == 0 else "OCS Body", runs=b["runs"])
+        para("BK Body First" if i == 0 else "BK Body", runs=b["runs"])
 
     # ---------------- body: one odd-page section per chapter ----------------
     NOTE_PROMPTS = json.load(open("build/prompts.json"))
 
     def notes_page(label, prompt):
         doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
-        p = doc.add_paragraph(style="OCS Notes Head"); p.add_run(smart(label))
+        p = doc.add_paragraph(style="BK Notes Head"); p.add_run(smart(label))
         p.runs[0].font.size = Pt(8.5)
-        p2 = doc.add_paragraph(style="OCS Notes Head"); p2.add_run("Your Notes")
-        p3 = doc.add_paragraph(style="OCS Centered"); r = p3.add_run(smart(prompt))
+        p2 = doc.add_paragraph(style="BK Notes Head"); p2.add_run("Your Notes")
+        p3 = doc.add_paragraph(style="BK Centered"); r = p3.add_run(smart(prompt))
         r.italic = True; r.font.size = Pt(9.5)
         for _ in range(18):
             lp = doc.add_paragraph()
@@ -177,19 +177,19 @@ def build():
     for c in BOOK["chapters"]:
         open_chapter()
         if c["num"]:
-            para("OCS Chapter Number", c["num"])
+            para("BK Chapter Number", c["num"])
         else:
-            doc.add_paragraph(style="OCS Chapter Number")
+            doc.add_paragraph(style="BK Chapter Number")
         h = doc.add_paragraph(style="Heading 1"); h.add_run(smart(c["title"]))
         first = True
         for b in c["blocks"]:
             if b["kind"] == "subhead":
-                doc.add_paragraph(style="OCS Subhead").add_run(
+                doc.add_paragraph(style="BK Subhead").add_run(
                     smart("".join(t for t, _, _ in b["runs"])))
                 first = True
                 continue
-            sn = "OCS Lead" if b["kind"] == "lead" else \
-                 ("OCS Body First" if first else "OCS Body")
+            sn = "BK Lead" if b["kind"] == "lead" else \
+                 ("BK Body First" if first else "BK Body")
             para(sn, runs=b["runs"])
             first = False
         idx = int(c["num"]) - 1 if c["num"] else None
@@ -200,9 +200,9 @@ def build():
     for key, title, blocks in (("onemore", "One More Thing", BOOK["one_more"]),
                                ("author", "About the Author", BOOK["author_bio"])):
         open_chapter()
-        doc.add_paragraph(style="OCS Front Matter Head").add_run(smart(title))
+        doc.add_paragraph(style="BK Front Matter Head").add_run(smart(title))
         for i, b in enumerate(blocks):
-            para("OCS Body First" if i == 0 else "OCS Body", runs=b["runs"])
+            para("BK Body First" if i == 0 else "BK Body", runs=b["runs"])
 
     # ---------------- running heads + folios ----------------
     for i, s in enumerate(doc.sections):
@@ -239,12 +239,12 @@ def build():
         s.first_page_header.paragraphs[0].text = ""
 
     cp = doc.core_properties
-    cp.title = "The One Call Salesperson: Stop Selling. Start Listening."
+    cp.title = "Your Book Title: Your Subtitle Here"
     cp.author = M["author"]
     cp.subject = M["subtitle"]
-    cp.keywords = "new home sales, sales, homebuilding, listening, trust, sales training"
+    cp.keywords = "keyword one, keyword two, keyword three"
     cp.comments = ""
-    out = "dist/OneCallSalesperson_Interior_6x9_KDP.docx"
+    out = "dist/YourBook_Interior_6x9_KDP.docx"
     doc.save(out)
     print("wrote", out)
 
